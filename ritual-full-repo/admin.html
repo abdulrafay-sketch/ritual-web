@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-font="retro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex">
+  <title>Ritual · Admin</title>
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+<header class="adm-nav">
+  <a class="adm-brand" href="index.html">
+    <span class="adm-mark" aria-hidden="true">🌿</span>
+    <span class="adm-brand-name">Ritual</span>
+    <span class="adm-brand-tag">ADMIN</span>
+  </a>
+  <div class="adm-nav-right">
+    <span class="adm-clock" id="admClock" aria-label="Local time">--:--</span>
+    <a class="adm-link" href="index.html">Open app</a>
+    <button class="adm-btn adm-ghost adm-small" id="admSignOut" type="button" hidden>Sign out</button>
+  </div>
+</header>
+
+<main class="adm-main">
+  <section class="adm-card adm-gate" id="admGate">
+    <p class="adm-eyebrow">OWNER ONLY</p>
+    <h1>Admin panel</h1>
+    <p class="adm-lead">Sign in with the owner account to see the database overview and manage accounts. Other accounts cannot open this panel.</p>
+    <form id="admForm" novalidate>
+      <label class="adm-field">
+        <span>Owner username</span>
+        <input id="admUser" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. ali" required>
+      </label>
+      <label class="adm-field">
+        <span>Password</span>
+        <input id="admPass" type="password" maxlength="72" autocomplete="current-password" placeholder="Your password" required>
+      </label>
+      <p class="adm-error" id="admError" role="alert" hidden></p>
+      <button class="adm-btn adm-primary" id="admSubmit" type="submit">Sign in as owner</button>
+    </form>
+    <details class="adm-help">
+      <summary>Who is the owner?</summary>
+      <p>The owner is the first account saved in the database. You can also set the owner with the <code>RITUAL_OWNER</code> setting when you start the server. Only the owner account can read or change admin data.</p>
+    </details>
+    <p class="adm-note" id="admGateNote" hidden></p>
+  </section>
+
+  <section id="admPanel" hidden>
+    <div class="adm-head">
+      <div>
+        <p class="adm-eyebrow">OWNER PANEL</p>
+        <h1>Database overview</h1>
+        <p class="adm-lead" id="admOwnerLine">Signed in as the owner.</p>
+      </div>
+      <div class="adm-actions">
+        <button class="adm-btn adm-soft adm-small" id="admRefresh" type="button">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="adm-stats" id="admStats"></div>
+
+    <div class="adm-card adm-table-card">
+      <div class="adm-table-head">
+        <h2>Accounts</h2>
+        <span id="admUpdatedAt"></span>
+      </div>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Username</th>
+              <th>Name</th>
+              <th>Habits</th>
+              <th>Check-ins</th>
+              <th>Sessions</th>
+              <th>Created</th>
+              <th>Last saved</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admUsers"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="adm-note" id="admNote">Delete removes the account and its rows from the database. A local copy in a browser can upload again if that person signs in on this app.</p>
+  </section>
+</main>
+
+<script src="admin.js?v=1"></script>
+</body>
+</html>

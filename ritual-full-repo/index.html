@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-font="retro" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A calm, customizable habit tracker with weekly and monthly insights, local accounts, automatic full-data backups, and Google Drive backup.">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Ritual · Habit tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23164af2'/%3E%3Cpath d='M32 52V30M32 34c0-10 7-17 18-18 0 11-6 18-18 18ZM32 41c0-7-5-12-13-13 0 8 4 13 13 13Z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-mono-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=39">
+</head>
+<body>
+
+<!-- Icon set -->
+<svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4.4 3.1-7.5 8-8 0 4.8-2.7 8-8 8Z"/><path d="M12 16c0-3-2.2-5.5-6-6 0 3.5 2 6 6 6Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h1M11 12h9M4 18h6M16 18h4"/><circle cx="16" cy="6" r="2.2"/><circle cx="8" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 7 3 3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.2 0-4.3-3.6-6.1-4.7-10.8-2.3 1.7-3.6 4-3.6 6.2-1-.7-1.6-1.8-2-3.1C6.3 9.2 5.5 11.8 5.5 14.8 5.5 18.4 8.1 21 12 21Z"/><path d="M12 21c1.7 0 3-1.2 3-2.9 0-1.7-1.4-2.6-2.3-4.2-1.2.9-2.7 2.3-2.7 4.2 0 1.7 1 2.9 2 2.9Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.2 1.8-5.2 1.8L12 18l-1.8-5.4L5 10.8 10.2 9 12 3.5Z"/><path d="m18.5 16 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 18 11a4 4 0 0 1-.5 8H7Z"/><path d="M12 12v5"/><path d="m9.8 14.2 2.2-2.2 2.2 2.2"/></symbol>
+    <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M8.6 6.7A6 6 0 0 1 18 11a4 4 0 0 1 2.5 7.1"/><path d="M15.5 19H7a4.5 4.5 0 0 1-2.6-8.2"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 11-11"/><path d="m13 5 1.2 2.8L17 9l-2.8 1.2L13 13l-1.2-2.8L9 9l2.8-1.2L13 5Z"/><path d="M19 14v4M17 16h4M6 4v3M4.5 5.5h3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.6-4 3.4-6.5 7.5-6.5s6.9 2.5 7.5 6.5"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20V9"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path d="m3 17 5-6 4 3 5-8 4 4"/><circle cx="8" cy="11" r="1.4"/><circle cx="12" cy="14" r="1.4"/><circle cx="17" cy="6" r="1.4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M18.3 16a8 8 0 1 1 .8-7.7L20 12"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5A3.5 3.5 0 0 1 15.5 11"/><path d="M12 13v4M8 20h8M9.5 17h5v3h-5z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M10.6 5.7A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.2 4"/><path d="M6.4 6.9A17 17 0 0 0 2.5 12s3.5 6.5 9.5 6.5c1.7 0 3.2-.4 4.5-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ HOME SCREEN ============ -->
+<div id="homeScreen" class="start-screen home-screen">
+  <header class="start-nav">
+    <a class="brand-row start-brand" href="#" data-goto="home">
+      <span class="brand-mark"><svg class="icon"><use href="#i-leaf"></use></svg></span>
+      <span class="brand-name" data-brand>Ritual</span>
+    </a>
+    <div class="clock3d start-clock" data-clock3d role="img" aria-label="Local clock"></div>
+    <nav class="start-links" aria-label="Home navigation">
+      <button type="button" class="start-link is-active" data-goto="home">Home</button>
+      <button type="button" class="start-link" data-goto="intro">Intro</button>
+    </nav>
+  </header>
+
+  <main class="start-main">
+    <section class="start-hero">
+      <div class="start-copy">
+        <p class="eyebrow">HABITS · POINTS · PLAY</p>
+        <h1 class="start-title">Level up your <span>daily rituals.</span></h1>
+        <p class="start-lead">Track your habits, earn points for every check-in, and play short arcade games. Your streak makes every point worth more.</p>
+        <div class="home-signin-bar" id="homeSigninBar" aria-label="Sign in to Ritual">
+          <div class="home-bar-account" id="homeBarAccount" hidden>
+            <span class="avatar home-bar-avatar" id="homeBarAvatar">A</span>
+            <div class="home-bar-who"><strong id="homeBarName"></strong><span id="homeBarMeta"></span></div>
+            <button class="btn btn-primary btn-small" type="button" id="homeBarOpen">Open my space</button>
+          </div>
+          <form class="home-signin" id="homeSigninForm" novalidate>
+            <label class="home-signin-field">
+              <span>Username</span>
+              <input id="homeSigninUsername" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your username" required>
+            </label>
+            <label class="home-signin-field">
+              <span>Password</span>
+              <span class="password-wrap">
+                <input id="homeSigninPassword" type="password" maxlength="72" autocomplete="current-password" placeholder="Your password" required>
+                <button class="password-toggle" type="button" data-password-target="homeSigninPassword" aria-label="Show password" aria-pressed="false"><svg class="icon"><use href="#i-eye"></use></svg></button>
+              </span>
+            </label>
+            <button class="btn btn-primary btn-small home-signin-submit" type="submit" id="homeSigninBtn">Sign in</button>
+            <p class="form-error home-signin-error" id="homeSigninError" role="alert" hidden></p>
+            <p class="home-signin-foot">New to Ritual? <button class="home-signin-link" type="button" data-goto="auth" data-auth-tab-target="signup">Create an account</button></p>
+          </form>
+        </div>
+        <div class="start-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-goto="intro">Take the tour</button>
+        </div>
+        <ul class="start-facts" aria-label="Quick facts">
+          <li><strong>+10</strong><span>points per habit</span></li>
+          <li><strong>+5</strong><span>per streak day</span></li>
+          <li><strong>24</strong><span>arcade games</span></li>
+          <li><strong>4</strong><span>mini games</span></li>
+          <li><strong>🤖</strong><span>coach on every tab</span></li>
+          <li><strong>AUTO</strong><span>saved in the database</span></li>
+        </ul>
+      </div>
+
+      <div class="start-scene" aria-hidden="true">
+        <div class="scene-glow"></div>
+        <div class="pointer-tilt">
+          <div class="cube-tilt">
+            <div class="cube">
+              <div class="face face-front">MOVE</div>
+              <div class="face face-back">READ</div>
+              <div class="face face-right">WATER</div>
+              <div class="face face-left">SLEEP</div>
+              <div class="face face-top">+PTS</div>
+              <div class="face face-bottom">PLAY</div>
+            </div>
+          </div>
+        </div>
+        <span class="float-chip chip-a">★ +35</span>
+        <span class="float-chip chip-b">STREAK ×5</span>
+        <span class="float-chip chip-c">LVL 2</span>
+        <div class="scene-floor"></div>
+      </div>
+    </section>
+
+    <section class="home-showcase" id="homeShowcase" aria-label="App highlights"></section>
+
+    <section class="home-points" aria-label="Points and rewards">
+      <p class="eyebrow">POINTS &amp; REWARDS</p>
+      <h2>How points add up</h2>
+      <p class="home-points-lead">Every habit and every game adds to one points bar. The bar on the Games page shows your level and the points you need for the next one.</p>
+      <div class="hp-grid">
+        <article class="hp-card"><strong>+10</strong><span class="hp-label">Habit check-in</span><p>One tap on a habit checks it off and adds 10 points.</p></article>
+        <article class="hp-card"><strong>+5</strong><span class="hp-label">Streak day</span><p>Each day in a habit streak adds 5 more points, up to 60.</p></article>
+        <article class="hp-card"><strong>+25</strong><span class="hp-label">Perfect day</span><p>Finish all of your habits in one day for a bonus.</p></article>
+        <article class="hp-card"><strong>★</strong><span class="hp-label">Games</span><p>24 arcade games and four mini games give extra points.</p></article>
+      </div>
+    </section>
+
+    <section class="start-strip" aria-label="What you get">
+      <div class="strip-item">
+        <span class="strip-num">01</span>
+        <div><strong>Check in</strong><span>Tap a habit and collect points.</span></div>
+      </div>
+      <div class="strip-item">
+        <span class="strip-num">02</span>
+        <div><strong>Keep the streak</strong><span>Each streak day adds more points.</span></div>
+      </div>
+      <div class="strip-item">
+        <span class="strip-num">03</span>
+        <div><strong>Play a round</strong><span>24 arcade games are inside. 10 unlock with more than 200 points.</span></div>
+      </div>
+      <div class="strip-item">
+        <span class="strip-num">04</span>
+        <div><strong>Ask the coach</strong><span>Add your details, then ask the coach on any tab.</span></div>
+      </div>
+    </section>
+
+    <section class="home-faq" aria-label="Common questions">
+      <p class="eyebrow">DETAILS</p>
+      <h2>Common questions</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Where is my data saved?</summary><p>In the app's own SQLite database, automatically. This browser also keeps a copy so the app works offline.</p></details>
+        <details class="faq-item"><summary>Does Ritual work offline?</summary><p>Yes. After the first visit, the app opens without internet. Your data and settings stay on this device.</p></details>
+        <details class="faq-item"><summary>Is the coach a real AI service?</summary><p>No. The coach uses rules on your device. It reads the numbers you enter and gives simple estimates, not medical advice.</p></details>
+        <details class="faq-item"><summary>How do I change the look?</summary><p>Sign in, open Customize, and pick a theme, accent color, font, text alignment, animations, and sound.</p></details>
+        <details class="faq-item"><summary>Can I move my data to another device?</summary><p>Yes. Sign in with the same username and password on the other device to load it from the database. You can also use a backup file.</p></details>
+        <details class="faq-item"><summary>Do tap sounds and voice need internet?</summary><p>No. Tap sounds are made inside the app, and voice feedback uses your device voice. You can turn both off in Customize.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="start-foot">
+    <span>Ritual · a habit tracker with a little game inside.</span>
+    <button type="button" class="start-link" data-goto="intro">Intro</button>
+  </footer>
+</div>
+
+<!-- ============ INTRO SCREEN ============ -->
+<div id="introScreen" class="start-screen intro-screen" hidden>
+  <header class="start-nav">
+    <a class="brand-row start-brand" href="#" data-goto="home">
+      <span class="brand-mark"><svg class="icon"><use href="#i-leaf"></use></svg></span>
+      <span class="brand-name" data-brand>Ritual</span>
+    </a>
+    <div class="clock3d start-clock" data-clock3d role="img" aria-label="Local clock"></div>
+    <nav class="start-links" aria-label="Intro navigation">
+      <button type="button" class="start-link" data-goto="home">Home</button>
+      <button type="button" class="start-link is-active" data-goto="intro">Intro</button>
+      <button type="button" class="start-link" data-goto="auth" data-auth-tab-target="signin">Sign in</button>
+      <button type="button" class="btn btn-primary btn-small start-cta" data-goto="auth">Get started</button>
+    </nav>
+  </header>
+
+  <main class="start-main">
+    <section class="intro-hero">
+      <div class="start-copy">
+        <p class="eyebrow">INTRODUCTION</p>
+        <h1 class="start-title">What is <span>Ritual?</span></h1>
+        <p class="start-lead">Ritual is a habit tracker with a retro arcade twist. Build small daily habits, earn points, and keep your streak alive.</p>
+        <div class="start-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-goto="auth">Get started</button>
+          <button class="btn btn-outline btn-lg" type="button" data-goto="home">Back to home</button>
+        </div>
+      </div>
+
+      <div class="start-scene scene-alt" aria-hidden="true">
+        <div class="scene-glow is-alt"></div>
+        <div class="pointer-tilt">
+          <div class="cube-tilt is-alt">
+            <div class="cube cube-b">
+              <div class="face face-front">LVL 1</div>
+              <div class="face face-back">★ ★ ★</div>
+              <div class="face face-right">+10</div>
+              <div class="face face-left">+35</div>
+              <div class="face face-top">STREAK</div>
+              <div class="face face-bottom">WIN</div>
+            </div>
+          </div>
+        </div>
+        <span class="float-chip chip-a">QUICK TAP</span>
+        <span class="float-chip chip-b">MEMORY</span>
+        <span class="float-chip chip-c">+25 BONUS</span>
+        <div class="scene-floor"></div>
+      </div>
+    </section>
+
+    <section class="intro-steps" aria-label="How Ritual works">
+      <article class="intro-step">
+        <span class="strip-num">01</span>
+        <h2>Track your habits</h2>
+        <p>One tap checks off a habit. See your week dots, your streaks, and your graphs by week or month.</p>
+      </article>
+      <article class="intro-step">
+        <span class="strip-num">02</span>
+        <h2>Earn points</h2>
+        <p>Each check-in gives 10 points, plus 5 for every day in your streak, up to 60. Finish all habits for a +25 perfect-day bonus.</p>
+      </article>
+      <article class="intro-step">
+        <span class="strip-num">03</span>
+        <h2>Play short games</h2>
+        <p>24 arcade games turn your break into points. Each game has its own page. The points bar shows your level.</p>
+      </article>
+      <article class="intro-step">
+        <span class="strip-num">04</span>
+        <h2>Keep your data</h2>
+        <p>Your account saves to the app's own database automatically. Back up to a file, a folder, or Google Drive. The app works offline too.</p>
+      </article>
+    </section>
+
+    <section class="intro-cta">
+      <div>
+        <p class="eyebrow eyebrow-light">READY PLAYER ONE?</p>
+        <h2>Start your first streak today.</h2>
+      </div>
+      <button class="btn btn-amber btn-lg" type="button" data-goto="auth">Create your space</button>
+    </section>
+  </main>
+
+  <footer class="start-foot">
+    <span>Ritual · small steps, high scores.</span>
+    <button type="button" class="start-link" data-goto="home">Home</button>
+  </footer>
+</div>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="authScreen" class="auth-screen" hidden>
+  <div class="clock3d auth-clock" data-clock3d role="img" aria-label="Local clock"></div>
+  <section class="auth-art" aria-label="About this habit tracker">
+    <div class="auth-art-inner">
+      <div class="brand-row brand-row-light">
+        <span class="brand-mark"><svg class="icon"><use href="#i-leaf"></use></svg></span>
+        <span class="brand-name" data-brand>Ritual</span>
+      </div>
+
+      <div class="auth-hero">
+        <p class="eyebrow eyebrow-light">HABITS, BY YOUR OWN RULES</p>
+        <h1>Small steps.<br><span>Beautiful rhythm.</span></h1>
+        <p class="auth-lead">Track what matters, see your patterns, and make every detail your own.</p>
+
+        <div class="auth-preview" aria-hidden="true">
+          <div class="preview-head">
+            <span><i class="preview-dot"></i> This week</span>
+            <strong>82%</strong>
+          </div>
+          <div class="preview-bars">
+            <span style="height:52%"></span>
+            <span style="height:74%"></span>
+            <span style="height:44%"></span>
+            <span style="height:88%"></span>
+            <span style="height:66%"></span>
+            <span class="is-highlight" style="height:96%"></span>
+            <span style="height:58%"></span>
+          </div>
+          <div class="preview-foot">
+            <span>5 habits</span>
+            <span>7 days</span>
+            <span>Weekly &amp; monthly graphs</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="auth-points">
+        <li><span><svg class="icon"><use href="#i-chart"></use></svg></span>Week and month graphs</li>
+        <li><span><svg class="icon"><use href="#i-download"></use></svg></span>Every change backed up</li>
+        <li><span><svg class="icon"><use href="#i-user"></use></svg></span>One private space per person</li>
+      </ul>
+      <button class="auth-tour-link" type="button" data-goto="intro">New here? Take the intro tour <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card">
+      <button class="start-back" type="button" data-goto="home"><svg class="icon"><use href="#i-left"></use></svg>Home</button>
+      <p class="eyebrow">WELCOME</p>
+      <h2 id="authTitle">Create your space</h2>
+      <p class="auth-sub" id="authSub">A private corner for your habits, your graphs, and your progress.</p>
+
+      <div class="auth-google" id="authGoogle">
+        <button class="btn btn-google btn-block btn-lg auth-google-btn" type="button" id="authGoogleBtn">
+          <svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.48-4.91 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="authGoogleBtnText">Continue with Google</span>
+        </button>
+        <p class="auth-google-note">Save every habit, check-in, and setting in your own Google Drive. Sign in with Google on any device to get your data back.</p>
+        <details class="google-setup auth-google-setup" id="authGoogleSetup">
+          <summary id="authGoogleSummary">Set up Google sign-in (one time)</summary>
+          <div class="google-setup-body">
+            <div class="field field-tight">
+              <span>Google Client ID</span>
+              <div class="google-client-row">
+                <input class="text-input" id="authGoogleClientId" type="text" autocomplete="off" spellcheck="false" placeholder="1234…apps.googleusercontent.com" aria-label="Google Client ID">
+                <button class="btn btn-ghost btn-small" type="button" id="authGoogleSaveClientBtn">Save</button>
+              </div>
+            </div>
+            <details class="google-help">
+              <summary>How do I get a Client ID?</summary>
+              <ol>
+                <li>Open Google Cloud Console and create a project.</li>
+                <li>Enable the <strong>Google Drive API</strong> for that project.</li>
+                <li>Create an OAuth client of type <strong>Web application</strong>.</li>
+                <li>Add this site address as an <strong>Authorized JavaScript origin</strong>: <code id="authGoogleOriginText">https://…</code></li>
+                <li>If the app is in Testing, add your Google account as a test user.</li>
+                <li>Copy the Client ID, paste it above, and press Save. You only do this once on each browser.</li>
+              </ol>
+              <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Open Google Cloud Console</a>
+            </details>
+          </div>
+        </details>
+        <p class="form-error" id="authGoogleError" role="alert" hidden></p>
+      </div>
+      <div class="auth-divider"><span>or use your account</span></div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button type="button" class="is-active" data-auth-tab="signup" role="tab" aria-selected="true">Create account</button>
+        <button type="button" data-auth-tab="signin" role="tab" aria-selected="false">Sign in</button>
+      </div>
+
+      <form id="signupForm" novalidate>
+        <label class="field">
+          <span>Your name</span>
+          <input id="signupName" type="text" maxlength="30" placeholder="e.g. Maya" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span>Username</span>
+          <input id="signupUsername" type="text" maxlength="20" placeholder="e.g. maya" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          <small>3–20 characters. Letters, numbers, dots, dashes, or underscores.</small>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <span class="password-wrap">
+            <input id="signupPassword" type="password" maxlength="72" placeholder="At least 6 characters" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" data-password-target="signupPassword" aria-label="Show password" aria-pressed="false"><svg class="icon"><use href="#i-eye"></use></svg></button>
+          </span>
+        </label>
+        <label class="check-row">
+          <input id="signupStarters" type="checkbox" checked>
+          <span class="check-box"><svg class="icon"><use href="#i-check"></use></svg></span>
+          <span>Start me off with 3 simple habits</span>
+        </label>
+        <p class="form-error" id="signupError" role="alert" hidden></p>
+        <button class="btn btn-primary btn-lg btn-block" id="signupBtn" type="submit">Create my space</button>
+      </form>
+
+      <form id="signinForm" novalidate hidden>
+        <label class="field">
+          <span>Username</span>
+          <input id="signinUsername" type="text" maxlength="20" placeholder="Your username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <span class="password-wrap">
+            <input id="signinPassword" type="password" maxlength="72" placeholder="Your password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" data-password-target="signinPassword" aria-label="Show password" aria-pressed="false"><svg class="icon"><use href="#i-eye"></use></svg></button>
+          </span>
+        </label>
+        <p class="form-error" id="signinError" role="alert" hidden></p>
+        <button class="btn btn-primary btn-lg btn-block" id="signinBtn" type="submit">Sign in</button>
+      </form>
+
+      <p class="auth-footnote">
+        <svg class="icon"><use href="#i-lock"></use></svg>
+        <span>Your account saves to the app's own database automatically. This browser also keeps a copy for offline use.</span>
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="appShell" class="app-shell" hidden>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-head">
+      <div class="brand-row brand-row-light">
+        <span class="brand-mark"><svg class="icon"><use href="#i-leaf"></use></svg></span>
+        <span class="brand-name" data-brand>Ritual</span>
+      </div>
+      <button class="icon-btn sidebar-close" type="button" data-action="close-sidebar" aria-label="Close menu">
+        <svg class="icon"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <p class="sidebar-tagline">A calmer way to keep going.</p>
+
+    <nav class="nav" aria-label="Sections">
+      <button class="nav-link is-active" type="button" data-scroll="today">
+        <svg class="icon"><use href="#i-home"></use></svg><span>☀️ Today</span>
+      </button>
+      <button class="nav-link" type="button" data-scroll="analytics">
+        <svg class="icon"><use href="#i-chart"></use></svg><span>📊 Analysis</span>
+      </button>
+      <button class="nav-link" type="button" data-scroll="games">
+        <svg class="icon"><use href="#i-trophy"></use></svg><span>🎮 Games</span>
+      </button>
+      <button class="nav-link" type="button" data-scroll="coach">
+        <svg class="icon"><use href="#i-sparkles"></use></svg><span>🤖 Coach</span>
+      </button>
+      <button class="nav-link" type="button" data-scroll="habitsSection">
+        <svg class="icon"><use href="#i-list"></use></svg><span>✅ My habits</span>
+      </button>
+      <button class="nav-link" type="button" data-open-settings>
+        <svg class="icon"><use href="#i-sliders"></use></svg><span>Customize</span>
+      </button>
+      <a class="nav-link nav-admin" id="adminNavLink" href="admin.html" hidden>
+        <svg class="icon"><use href="#i-lock"></use></svg><span>🛡️ Admin</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-backup">
+      <div class="sidebar-backup-top">
+        <span class="sidebar-backup-icon"><svg class="icon"><use href="#i-download"></use></svg></span>
+        <div>
+          <strong id="sidebarBackupTitle">Auto-backup is on</strong>
+          <span id="sidebarBackupText">Every change downloads a full copy.</span>
+        </div>
+      </div>
+      <button class="btn btn-sidebar btn-small btn-block" type="button" id="sidebarBackupBtn" data-action="download-data">
+        <svg class="icon"><use href="#i-download"></use></svg>Download my data
+      </button>
+    </div>
+
+    <button class="sidebar-profile" type="button" data-open-settings aria-label="Open profile and settings">
+      <span class="avatar" id="sidebarAvatar">M</span>
+      <span class="profile-text">
+        <strong id="sidebarName">Maya</strong>
+        <small id="sidebarUsername">@maya</small>
+      </span>
+      <svg class="icon"><use href="#i-sliders"></use></svg>
+    </button>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim" data-action="close-sidebar"></div>
+  <button class="floating-menu-btn" type="button" data-action="open-sidebar" aria-label="Open menu"><svg class="icon"><use href="#i-menu"></use></svg><span>Menu</span></button>
+
+  <div class="main-wrap">
+    <div class="bg-depth" id="bgDepth" aria-hidden="true">
+      <span class="bg-layer bg-far"></span>
+      <span class="bg-layer bg-mid"><i></i><i></i><i></i></span>
+      <span class="bg-layer bg-near"><i></i><i></i><i></i><i></i></span>
+      <span class="bg-grid"></span>
+    </div>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu" type="button" data-action="open-sidebar" aria-label="Open menu">
+          <svg class="icon"><use href="#i-menu"></use></svg>
+        </button>
+        <span class="topbar-title" id="topbarTitle">☀️ Today</span>
+        <span class="clock3d topbar-clock" data-clock3d role="img" aria-label="Local clock"></span>
+        <span class="offline-badge" id="offlineBadge" hidden title="No internet connection. Your data still saves on this device."><svg class="icon"><use href="#i-cloud-off"></use></svg>Offline</span>
+        <span class="topbar-date" id="topbarDate"></span>
+      </div>
+      <div class="topbar-right">
+        <button class="human-avatar-btn" id="topHuman" type="button" data-action="goto-coach" aria-label="Your body avatar. Open the coach page."></button>
+        <button class="status-pill wx-pill" id="wxPill" type="button" data-action="refresh-weather" title="Weather look. Press to refresh." aria-label="Weather look, press to refresh"><span class="wx-pill-icon" id="wxIcon" aria-hidden="true">☀️</span><span id="wxLabel">Weather</span></button>
+        <button class="status-pill" id="backupStatus" type="button" data-open-settings data-settings-target="set-data" title="Open backup settings">
+          <span class="status-dot"></span><span id="backupStatusText">Auto-backup on</span>
+        </button>
+        <button class="avatar avatar-btn" id="topAvatar" type="button" data-open-settings aria-label="Open profile and settings">M</button>
+      </div>
+    </header>
+
+    <main class="main" id="mainContent">
+
+      <!-- Page: Today -->
+      <div class="app-page" id="pageToday" data-page="today">
+      <section class="hero" id="today">
+        <div class="hero-copy">
+          <p class="eyebrow" id="heroDate">Friday, December 19</p>
+          <h1 id="heroTitle">Good afternoon, Maya.</h1>
+          <p class="hero-sub" id="heroSub">A little progress each day adds up.</p>
+        </div>
+        <button class="btn btn-primary btn-lg hero-add" type="button" data-action="add-habit">
+          <svg class="icon"><use href="#i-plus"></use></svg>Add a habit
+        </button>
+      </section>
+
+      <section class="mood-adaptor" id="moodSwitcher" aria-label="Mood adaptor"></section>
+
+      <section class="stats" id="stats" aria-label="Your summary"></section>
+
+      <section class="today-widgets" id="todayWidgets" aria-label="Today widgets"></section>
+
+      <section class="panel habit-check-panel" id="habitCheckPanel" aria-labelledby="habitCheckTitle">
+        <div class="boxes-head">
+          <div>
+            <p class="eyebrow">HABIT CHECKING TABLE</p>
+            <h2 id="habitCheckTitle">Check your habits</h2>
+            <p class="panel-sub">Tap a box to check or uncheck a habit for that day. The gold line marks today. Future days stay empty until the day comes.</p>
+          </div>
+          <div class="boxes-nav">
+            <button class="icon-btn" type="button" id="hctPrev" aria-label="Previous week"><svg class="icon"><use href="#i-left"></use></svg></button>
+            <span class="chart-range-chip" id="hctRange">Week</span>
+            <button class="icon-btn" type="button" id="hctNext" aria-label="Next week"><svg class="icon"><use href="#i-right"></use></svg></button>
+            <button class="btn btn-ghost btn-small" type="button" id="hctThisWeek" hidden>This week</button>
+          </div>
+        </div>
+        <div class="boxes-legend" aria-hidden="true">
+          <span><i class="hx-done"><svg class="icon"><use href="#i-check"></use></svg></i>Done</span>
+          <span><i class="hx-empty"></i>Not done</span>
+          <span><i class="hx-star">★</i>All habits done</span>
+        </div>
+        <div class="boxes-scroll" id="hctWrap" role="group" aria-label="Habit checking table"></div>
+        <p class="hct-foot">Checking today adds streak points and perfect-day bonus points. Checking an earlier day adds 10 points. For older months, open <button class="tw-link" type="button" data-scroll="analytics">Analysis → Daily boxes</button>.</p>
+      </section>
+
+      <section class="smart-card" id="smartCard" aria-label="Smart input">
+        <div class="smart-head">
+          <div>
+            <p class="eyebrow">SMART INPUT</p>
+            <h2>Say it your way</h2>
+            <p class="panel-sub">Type like you talk. Ritual turns your words into a habit, a check-in, or your profile details. Nothing changes until you press the button.</p>
+          </div>
+          <span class="smart-badge"><svg class="icon"><use href="#i-wand"></use></svg>Reads plain words</span>
+        </div>
+        <form class="smart-form" id="smartForm" novalidate>
+          <input class="text-input" id="smartInput" type="text" maxlength="160" autocomplete="off" placeholder="e.g. gym 3x a week · im 175cm 70kg 22 guy · done water" aria-label="Type in your own words">
+          <button class="btn btn-primary" type="submit">Read it</button>
+        </form>
+        <div class="smart-try" aria-label="Examples">
+          <button type="button" class="chip-btn" data-smart-try="drink 2L water every day">“drink 2L water every day”</button>
+          <button type="button" class="chip-btn" data-smart-try="im 175cm 70kg 22 guy, sit all day, wanna lose fat">“im 175cm 70kg 22 guy…”</button>
+          <button type="button" class="chip-btn" data-smart-try="done water">“done water”</button>
+        </div>
+        <div class="smart-result" id="smartResult" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="auto-card" id="autoCard" aria-label="Automations"></section>
+
+      <section class="alarm-card" id="alarmCard" aria-label="Alarms"></section>
+
+      <section class="mini-game" id="miniToday" data-mini="tap" aria-label="Mini game: Tap the glow"></section>
+      </div>
+
+      <!-- Page: Analysis -->
+      <div class="app-page" id="pageAnalytics" data-page="analytics" hidden>
+      <section class="panel analytics" id="analytics" aria-labelledby="analysisTitle">
+        <div class="analytics-head">
+          <div>
+            <p class="eyebrow">INSIGHTS</p>
+            <h2 id="analysisTitle">Weekly analysis</h2>
+            <p class="panel-sub">A clear look at how your habits are going.</p>
+          </div>
+          <div class="chart-controls">
+            <div class="segmented" role="group" aria-label="Time period" id="periodControl">
+              <button type="button" data-period="week" class="is-active">Week</button>
+              <button type="button" data-period="month">Month</button>
+            </div>
+            <div class="segmented segmented-icons" role="group" aria-label="Chart style" id="chartTypeControl">
+              <button type="button" data-chart="bar" class="is-active" aria-label="Bar chart" title="Bar chart"><svg class="icon"><use href="#i-bars"></use></svg></button>
+              <button type="button" data-chart="line" aria-label="Line chart" title="Line chart"><svg class="icon"><use href="#i-line"></use></svg></button>
+              <button type="button" data-chart="heatmap" aria-label="Heatmap chart" title="Heatmap"><svg class="icon"><use href="#i-grid"></use></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="chart-col">
+            <div class="chart-nav">
+              <button class="icon-btn" type="button" id="chartPrev" aria-label="Previous period"><svg class="icon"><use href="#i-left"></use></svg></button>
+              <span class="chart-range-chip" id="chartRangeChip">Dec 15 – 21, 2026</span>
+              <button class="icon-btn" type="button" id="chartNext" aria-label="Next period"><svg class="icon"><use href="#i-right"></use></svg></button>
+              <button class="btn btn-ghost btn-small" type="button" id="chartTodayBtn" data-action="chart-now" hidden>Back to now</button>
+            </div>
+            <div class="chart-card">
+              <div id="chartArea" class="chart-area"></div>
+              <div class="chart-legend" id="chartLegend"></div>
+            </div>
+            <div class="chart-insights" id="chartInsights"></div>
+          </div>
+
+          <aside class="breakdown-col" aria-label="Habit breakdown">
+            <div class="breakdown-head">
+              <h3>Habit breakdown</h3>
+              <span id="breakdownRange">This week</span>
+            </div>
+            <div class="breakdown-list" id="habitBreakdown"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel boxes-panel" id="dailyBoxesPanel" aria-labelledby="boxesTitle">
+        <div class="boxes-head">
+          <div>
+            <p class="eyebrow">DAILY BOXES</p>
+            <h2 id="boxesTitle">Daily boxes</h2>
+            <p class="panel-sub">Each box is one habit on one day. It fills when you check the habit. The last row fills when every habit for that day is done.</p>
+          </div>
+          <div class="boxes-nav">
+            <button class="icon-btn" type="button" id="boxesPrev" aria-label="Previous month"><svg class="icon"><use href="#i-left"></use></svg></button>
+            <span class="chart-range-chip" id="boxesRange">Month</span>
+            <button class="icon-btn" type="button" id="boxesNext" aria-label="Next month"><svg class="icon"><use href="#i-right"></use></svg></button>
+            <button class="btn btn-ghost btn-small" type="button" id="boxesToday" hidden>This month</button>
+          </div>
+        </div>
+        <div class="boxes-legend" aria-hidden="true">
+          <span><i class="bx-dot"></i>Habit done</span>
+          <span><i class="bx-star">★</i>All habits done</span>
+          <span><i class="bx-empty"></i>Not done yet</span>
+          <span class="boxes-month-hint" id="boxesMonthHint"></span>
+        </div>
+        <div class="boxes-scroll" id="boxesGridWrap" role="group" aria-label="Daily habit boxes"></div>
+        <div class="box-note">
+          <div class="box-note-head"><strong id="boxNoteLabel">Note for today</strong><span>Pick any day box or day number to read or write its note.</span></div>
+          <textarea class="text-input box-note-input" id="boxNoteInput" maxlength="1000" rows="2" placeholder="Write a note for this day..."></textarea>
+          <button class="btn btn-soft btn-small" type="button" id="boxNoteSave">Save day note</button>
+          <div class="box-protect" id="boxProtectRow">
+            <span>Protect this day so a miss does not break your streak:</span>
+            <button class="tw-action" type="button" id="boxProtectFreeze">❄️ Use streak freeze</button>
+            <button class="tw-action" type="button" id="boxProtectSkip">🛌 Rest day</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mini-game" id="miniAnalysis" data-mini="order" aria-label="Mini game: Order run"></section>
+      </div>
+
+      <!-- Page: Games -->
+      <div class="app-page" id="pageGames" data-page="games" hidden>
+      <section class="game-zone" id="games" aria-label="Games, points, and streaks">
+        <div id="gameHub"></div>
+      </section>
+      </div>
+
+      <!-- Page: Game play -->
+      <div class="app-page" id="pageGamePlay" data-page="gamePlay" hidden>
+        <div class="game-play-page">
+          <button class="btn btn-ghost btn-small game-back-btn" type="button" data-action="close-game"><svg class="icon"><use href="#i-left"></use></svg>Back to games</button>
+          <div class="game-panel game-play-panel" id="gameStage"></div>
+        </div>
+      </div>
+
+      <!-- Page: My habits -->
+      <div class="app-page" id="pageHabits" data-page="habitsSection" hidden>
+      <section class="habits-section" id="habitsSection" aria-labelledby="habitsTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">TODAY</p>
+            <h2 id="habitsTitle">Today's habits</h2>
+            <p class="panel-sub" id="habitsDateLabel"></p>
+          </div>
+          <div class="habit-summary" id="habitSummary"></div>
+        </div>
+        <div class="mood-inline" id="habitMoodBar"></div>
+        <div class="habit-panel" id="habitPanel"></div>
+      </section>
+
+      <section class="mini-game" id="miniHabits" data-mini="missing" aria-label="Mini game: What vanished"></section>
+      </div>
+
+      <!-- Page: Coach -->
+      <div class="app-page" id="pageCoach" data-page="coach" hidden>
+      <section class="panel coach-panel" aria-labelledby="coachTitle">
+        <div class="coach-head">
+          <div>
+            <p class="eyebrow">YOUR COACH</p>
+            <h2 id="coachTitle">Personal coach</h2>
+            <p class="panel-sub">Add your details. Your coach reads them and gives simple suggestions for you.</p>
+          </div>
+        </div>
+
+        <div class="coach-grid">
+          <div class="coach-form-col">
+            <form class="coach-form" id="coachForm" novalidate>
+              <label class="field field-tight">
+                <span>Height (cm)</span>
+                <input class="text-input" id="coachHeight" type="number" inputmode="numeric" min="100" max="250" step="1" placeholder="e.g. 170">
+              </label>
+              <label class="field field-tight">
+                <span>Weight (kg)</span>
+                <input class="text-input" id="coachWeight" type="number" inputmode="decimal" min="30" max="350" step="0.1" placeholder="e.g. 65">
+              </label>
+              <label class="field field-tight">
+                <span>Age (years)</span>
+                <input class="text-input" id="coachAge" type="number" inputmode="numeric" min="10" max="110" step="1" placeholder="e.g. 28">
+              </label>
+              <label class="field field-tight">
+                <span>Sex</span>
+                <select class="text-input select-input" id="coachSex">
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Prefer not to say</option>
+                </select>
+              </label>
+              <label class="field field-tight">
+                <span>Activity</span>
+                <select class="text-input select-input" id="coachActivity">
+                  <option value="sedentary">Mostly sitting</option>
+                  <option value="light">Light movement</option>
+                  <option value="moderate">Active most days</option>
+                  <option value="high">Very active</option>
+                </select>
+              </label>
+              <label class="field field-tight">
+                <span>Goal</span>
+                <select class="text-input select-input" id="coachGoal">
+                  <option value="lose">Lose weight</option>
+                  <option value="maintain">Stay healthy</option>
+                  <option value="gain">Gain weight or muscle</option>
+                  <option value="habits">Build habits</option>
+                </select>
+              </label>
+            </form>
+            <p class="coach-note">Your numbers stay on this device. They are used only for these simple estimates.</p>
+            <div class="coach-metrics" id="coachMetrics" aria-live="polite"></div>
+          </div>
+
+          <div class="coach-assistant">
+            <div class="coach-avatar" aria-hidden="true">
+              <div class="av3d">
+                <div class="av3d-float">
+                  <div class="av3d-head">
+                    <span class="av3d-back"></span>
+                    <span class="av3d-ear is-left"></span>
+                    <span class="av3d-ear is-right"></span>
+                    <div class="av3d-face">
+                      <span class="av3d-eye is-left"></span>
+                      <span class="av3d-eye is-right"></span>
+                      <span class="av3d-cheek is-left"></span>
+                      <span class="av3d-cheek is-right"></span>
+                      <span class="av3d-mouth"></span>
+                    </div>
+                    <span class="av3d-antenna"><i></i></span>
+                  </div>
+                  <div class="av3d-body"><i class="av3d-core"></i></div>
+                </div>
+                <div class="av3d-shadow"></div>
+              </div>
+            </div>
+            <div class="coach-talk">
+              <p class="coach-bubble" id="coachBubble"></p>
+              <div class="coach-chat" id="coachChat" aria-live="polite"></div>
+              <div class="coach-chips" aria-label="Quick questions">
+                <button type="button" class="chip-btn" data-coach-ask="Build my plan">Build my plan</button>
+                <button type="button" class="chip-btn" data-coach-ask="How much water?">Water</button>
+                <button type="button" class="chip-btn" data-coach-ask="My weight">Weight</button>
+                <button type="button" class="chip-btn" data-coach-ask="Energy and food">Energy</button>
+                <button type="button" class="chip-btn" data-coach-ask="What habit should I add?">Next habit</button>
+              </div>
+              <form class="coach-chat-form" id="coachChatForm" novalidate>
+                <input class="text-input" id="coachChatInput" type="text" maxlength="120" autocomplete="off" placeholder="Ask your coach..." aria-label="Ask your coach">
+                <button class="btn btn-primary btn-small" type="submit">Ask</button>
+              </form>
+              <form class="coach-search-form" id="coachGoogleForm" novalidate>
+                <input class="text-input" id="coachGoogleInput" type="text" maxlength="160" autocomplete="off" placeholder="Search Google for health tips..." aria-label="Search Google">
+                <button class="btn btn-ghost btn-small" type="submit">Google</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-advice-wrap">
+          <div class="coach-advice-head">
+            <h3>Suggestions from your info</h3>
+            <span>Simple estimates, not medical advice</span>
+          </div>
+          <div class="coach-advice" id="coachAdvice"></div>
+        </div>
+      </section>
+
+      <section class="mini-game" id="miniCoach" data-mini="reaction" aria-label="Mini game: Reaction test"></section>
+      </div>
+
+      <footer class="page-footer">
+        <span id="footerNote">Made for your everyday rituals.</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Floating coach: stays on every tab -->
+  <div class="coach-dock" id="coachDock">
+    <div class="coach-dock-panel" id="coachDockPanel" hidden>
+      <div class="coach-dock-head">
+        <strong>Coach</strong>
+        <div class="coach-dock-head-actions">
+          <button type="button" class="chip-btn" data-scroll="coach">Full page</button>
+          <button type="button" class="icon-btn" data-action="toggle-coach-dock" aria-label="Close coach"><svg class="icon"><use href="#i-x"></use></svg></button>
+        </div>
+      </div>
+      <p class="coach-bubble coach-dock-bubble" id="coachDockBubble"></p>
+      <div class="coach-chat coach-dock-chat" id="coachDockChat" aria-live="polite"></div>
+      <div class="coach-chips">
+        <button type="button" class="chip-btn" data-coach-ask="Build my plan">Build my plan</button>
+        <button type="button" class="chip-btn" data-coach-ask="How much water?">Water</button>
+        <button type="button" class="chip-btn" data-coach-ask="My weight">Weight</button>
+        <button type="button" class="chip-btn" data-coach-ask="What habit should I add?">Next habit</button>
+      </div>
+      <form class="coach-chat-form" id="coachDockForm" novalidate>
+        <input class="text-input" id="coachDockInput" type="text" maxlength="120" autocomplete="off" placeholder="Ask your coach..." aria-label="Ask your coach">
+        <button class="btn btn-primary btn-small" type="submit">Ask</button>
+      </form>
+    </div>
+    <button type="button" class="coach-dock-btn" id="coachDockBtn" data-action="toggle-coach-dock" aria-label="Open coach assistant" aria-expanded="false">
+      <span class="coach-dock-avatar" aria-hidden="true">
+        <span class="av3d is-mini">
+          <span class="av3d-float">
+            <span class="av3d-head">
+              <span class="av3d-face">
+                <span class="av3d-eye is-left"></span>
+                <span class="av3d-eye is-right"></span>
+                <span class="av3d-mouth"></span>
+              </span>
+              <span class="av3d-antenna"><i></i></span>
+            </span>
+            <span class="av3d-body"><i class="av3d-core"></i></span>
+          </span>
+        </span>
+      </span>
+      <span class="coach-dock-label">Coach</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============ SETTINGS DRAWER ============ -->
+<div class="drawer-backdrop" id="drawerBackdrop" data-action="close-settings" hidden></div>
+<aside class="settings-drawer" id="settingsDrawer" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+  <div class="drawer-head">
+    <div>
+      <p class="eyebrow">MAKE IT YOURS</p>
+      <h2 id="settingsTitle">Customize</h2>
+    </div>
+    <button class="icon-btn" type="button" data-action="close-settings" aria-label="Close settings"><svg class="icon"><use href="#i-x"></use></svg></button>
+  </div>
+
+  <div class="drawer-body">
+    <section class="setting-group" id="set-identity">
+      <h3>Your space</h3>
+      <div class="settings-row">
+        <label class="field field-tight">
+          <span>App name</span>
+          <input class="text-input" id="setAppName" type="text" maxlength="18" autocomplete="off" placeholder="Ritual">
+        </label>
+        <label class="field field-tight">
+          <span>Your name</span>
+          <input class="text-input" id="setDisplayName" type="text" maxlength="30" autocomplete="off" placeholder="Your name">
+        </label>
+      </div>
+      <label class="field field-tight">
+        <span>Avatar</span>
+        <input class="text-input" id="setAvatar" type="text" maxlength="6" autocomplete="off" placeholder="Leave empty for your initial">
+        <small>Use 1–2 letters or an emoji, like “M” or “🌿”.</small>
+      </label>
+      <button class="btn btn-ghost btn-small" type="button" id="resetCustomizationBtn"><svg class="icon"><use href="#i-refresh"></use></svg>Reset customization</button>
+    </section>
+
+    <section class="setting-group" id="set-appearance">
+      <h3>Appearance</h3>
+      <div class="setting-block">
+        <span class="setting-label">Theme</span>
+        <div class="chip-row" id="themeChips" role="group" aria-label="Theme">
+          <button type="button" class="chip-btn" data-setting="theme" data-value="light">Light</button>
+          <button type="button" class="chip-btn" data-setting="theme" data-value="dark">Dark</button>
+          <button type="button" class="chip-btn" data-setting="theme" data-value="system">Auto</button>
+        </div>
+      </div>
+      <div class="setting-block">
+        <span class="setting-label">Interface style</span>
+        <div class="chip-row" id="genderChips" role="group" aria-label="Interface style">
+          <button type="button" class="chip-btn" data-setting="gender" data-value="auto">Auto</button>
+          <button type="button" class="chip-btn" data-setting="gender" data-value="male">Male</button>
+          <button type="button" class="chip-btn" data-setting="gender" data-value="female">Female</button>
+          <button type="button" class="chip-btn" data-setting="gender" data-value="neutral">Neutral</button>
+        </div>
+        <small class="setting-help">Auto follows the Sex field in your Coach profile. Male and Female change the colors, shapes, and small details.</small>
+      </div>
+      <div class="setting-block">
+        <span class="setting-label">Accent color</span>
+        <div class="swatch-row" id="accentSwatches" role="group" aria-label="Accent color"></div>
+      </div>
+      <div class="setting-block">
+        <span class="setting-label">Typeface</span>
+        <div class="chip-row" id="fontChips" role="group" aria-label="Typeface">
+          <button type="button" class="chip-btn" data-setting="font" data-value="retro">Retro</button>
+          <button type="button" class="chip-btn" data-setting="font" data-value="editorial">Editorial</button>
+          <button type="button" class="chip-btn" data-setting="font" data-value="friendly">Friendly</button>
+        </div>
+      </div>
+      <div class="setting-block">
+        <div class="setting-label-row">
+          <label class="setting-label" for="setRadius">Corner roundness</label>
+          <output id="radiusValue" for="setRadius">20</output>
+        </div>
+        <input class="range-input" id="setRadius" type="range" min="8" max="28" step="1" value="20">
+      </div>
+      <div class="setting-block">
+        <span class="setting-label">Text alignment</span>
+        <div class="chip-row" id="alignChips" role="group" aria-label="Text alignment">
+          <button type="button" class="chip-btn" data-setting="align" data-value="center">Center</button>
+          <button type="button" class="chip-btn" data-setting="align" data-value="left">Left</button>
+        </div>
+      </div>
+      <div class="setting-block">
+        <span class="setting-label">Animations</span>
+        <div class="chip-row" id="motionChips" role="group" aria-label="Animations">
+          <button type="button" class="chip-btn" data-setting="motion" data-value="full">Full</button>
+          <button type="button" class="chip-btn" data-setting="motion" data-value="reduced">Reduced</button>
+        </div>
+      </div>
+      <div class="toggle-row">
+        <div><strong>Compact layout</strong><span>Fit a little more on the screen.</span></div>
+        <label class="switch"><input id="setCompact" type="checkbox"><span class="switch-track"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong>Auto-rotate home highlights</strong><span>Change the highlight card on the Home page every few seconds.</span></div>
+        <label class="switch"><input id="setShowcase" type="checkbox" checked><span class="switch-track"></span></label>
+      </div>
+    </section>
+
+    <section class="setting-group" id="set-defaults">
+      <h3>Pages, chart &amp; calendar</h3>
+      <div class="setting-block">
+        <span class="setting-label">Opens after Home on</span>
+        <div class="chip-row" id="startPageChips" role="group" aria-label="First page inside the app">
+          <button type="button" class="chip-btn" data-setting="startPage" data-value="today">☀️ Today</button>
+          <button type="button" class="chip-btn" data-setting="startPage" data-value="analytics">📊 Analysis</button>
+          <button type="button" class="chip-btn" data-setting="startPage" data-value="games">🎮 Games</button>
+          <button type="button" class="chip-btn" data-setting="startPage" data-value="coach">🤖 Coach</button>
+          <button type="button" class="chip-btn" data-setting="startPage" data-value="habitsSection">✅ My habits</button>
+        </div>
+      </div>
+      <div class="setting-block">
+        <span class="setting-label">Graph opens on</span>
+        <div class="chip-row" id="defaultPeriodChips" role="group" aria-label="Default graph period">
+          <button type="button" class="chip-btn" data-setting="defaultPeriod" data-value="week">Week</button>
+          <button type="button" class="chip-btn" data-setting="defaultPeriod" data-value="month">Month</button>
+        </div>
+      </div>
+      <div class="setting-block">
+        <span class="setting-label">Graph style</span>
+        <div class="chip-row" id="defaultChartChips" role="group" aria-label="Default graph style">
+          <button type="button" class="chip-btn" data-setting="defaultChart" data-value="bar">Bars</button>
+          <button type="button" class="chip-btn" data-setting="defaultChart" data-value="line">Line</button>
+          <button type="button" class="chip-btn" data-setting="defaultChart" data-value="heatmap">Heatmap</button>
+        </div>
+      </div>
+      <div class="setting-block">
+        <span class="setting-label">Week starts on</span>
+        <div class="chip-row" id="weekStartChips" role="group" aria-label="Week starts on">
+          <button type="button" class="chip-btn" data-setting="weekStart" data-value="1">Monday</button>
+          <button type="button" class="chip-btn" data-setting="weekStart" data-value="0">Sunday</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="setting-group" id="set-sound">
+      <h3>Sound &amp; voice</h3>
+      <div class="toggle-row">
+        <div><strong>Tap sounds</strong><span>Play a short sound on every button and tile tap.</span></div>
+        <label class="switch"><input id="setSound" type="checkbox" checked><span class="switch-track"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong>Voice feedback</strong><span>Read check-ins, game results, and coach replies aloud with your device voice.</span></div>
+        <label class="switch"><input id="setVoice" type="checkbox" checked><span class="switch-track"></span></label>
+      </div>
+    </section>
+
+    <section class="setting-group" id="set-weather">
+      <h3>Weather look</h3>
+      <div class="toggle-row">
+        <div><strong>Weather look</strong><span>Change colors and background animation to match the weather near you.</span></div>
+        <label class="switch"><input id="setWeather" type="checkbox" checked><span class="switch-track"></span></label>
+      </div>
+      <div class="data-actions">
+        <button class="btn btn-soft btn-small" type="button" id="weatherRefreshBtn"><svg class="icon"><use href="#i-pin"></use></svg>Detect weather now</button>
+      </div>
+      <p class="backup-hint"><svg class="icon"><use href="#i-pin"></use></svg><span id="weatherStatus">Weather look is on.</span></p>
+    </section>
+
+    <section class="setting-group" id="set-notify">
+      <h3>Notifications</h3>
+      <div class="toggle-row">
+        <div><strong>Daily reminder</strong><span>Get a reminder if you still have habits left to do.</span></div>
+        <label class="switch"><input id="setNotify" type="checkbox"><span class="switch-track"></span></label>
+      </div>
+      <div class="setting-block">
+        <label class="setting-label" for="setNotifyTime">Reminder time</label>
+        <input class="text-input notify-time" id="setNotifyTime" type="time" value="09:00">
+      </div>
+      <div class="data-actions">
+        <button class="btn btn-soft btn-small" type="button" id="notifyTestBtn"><svg class="icon"><use href="#i-bell"></use></svg>Send a test</button>
+        <button class="btn btn-ghost btn-small" type="button" id="notifyPermBtn">Allow browser alerts</button>
+      </div>
+      <p class="backup-hint"><svg class="icon"><use href="#i-bell"></use></svg><span id="notifyStatus">Daily reminder is off.</span></p>
+    </section>
+
+    <section class="setting-group" id="set-data">
+      <h3>Data &amp; backup</h3>
+      <div class="toggle-row">
+        <div>
+          <strong id="autoBackupTitle">Auto-download after every change</strong>
+          <span id="autoBackupHint">Each check-in, habit edit, and setting change downloads one complete JSON backup of this account.</span>
+        </div>
+        <label class="switch"><input id="setAutoDownload" type="checkbox"><span class="switch-track"></span></label>
+      </div>
+      <div class="backup-folder" id="backupFolderCard">
+        <div>
+          <strong id="backupFolderTitle">Backup folder on this computer</strong>
+          <span id="backupFolderHint">No folder chosen yet. Backups go to your Downloads folder.</span>
+        </div>
+        <div class="data-actions">
+          <button class="btn btn-soft btn-small" type="button" id="chooseBackupFolderBtn"><svg class="icon"><use href="#i-download"></use></svg><span id="chooseBackupFolderLabel">Choose folder</span></button>
+          <button class="btn btn-ghost btn-small" type="button" id="unlinkBackupFolderBtn" hidden>Remove folder</button>
+        </div>
+      </div>
+      <div class="backup-folder" id="installCard">
+        <div>
+          <strong>Install as an app</strong>
+          <span id="installHint">Open Ritual in its own window with its own icon, like a phone app. It works offline too.</span>
+        </div>
+        <div class="data-actions">
+          <button class="btn btn-soft btn-small" type="button" id="installAppBtn" data-install-app hidden><svg class="icon"><use href="#i-download"></use></svg><span id="installAppLabel">Install app</span></button>
+        </div>
+      </div>
+      <div class="backup-folder" id="phoneWidgetCard">
+        <div>
+          <strong>Today widget for your phone</strong>
+          <span>Add a small Ritual checklist to your phone's home screen. Tap a habit in the widget to check it off without opening the full app.</span>
+          <span class="widget-steps" id="widgetSteps"></span>
+        </div>
+        <div class="data-actions">
+          <a class="btn btn-soft btn-small" href="widget.html"><svg class="icon"><use href="#i-grid"></use></svg>Open today widget</a>
+        </div>
+      </div>
+      <p class="backup-hint"><svg class="icon"><use href="#i-lock"></use></svg><span>Backups contain all your data, but never your password. If you download backups, your browser may ask to allow multiple downloads.</span></p>
+      <p class="backup-hint offline-hint"><svg class="icon"><use href="#i-cloud-off"></use></svg><span id="offlineReadyLabel">Setting up offline mode…</span></p>
+
+      <div class="google-backup" id="googleCard">
+        <div class="google-head">
+          <div class="google-brand">
+            <span class="google-mark"><svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.48-4.91 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>
+            <div><strong>Google Drive backup</strong><span>Keep your backups in your own Google Drive.</span></div>
+          </div>
+          <span class="google-status" id="googleStatus">Not connected</span>
+        </div>
+
+        <div id="googleConnectRow">
+          <details class="google-setup" id="googleSetup">
+            <summary id="googleClientSummary">Add your Google Client ID</summary>
+            <div class="google-setup-body">
+              <div class="field field-tight">
+                <span>Google Client ID</span>
+                <div class="google-client-row">
+                  <input class="text-input" id="googleClientId" type="text" autocomplete="off" spellcheck="false" placeholder="1234…apps.googleusercontent.com" aria-label="Google Client ID">
+                  <button class="btn btn-ghost btn-small" type="button" id="saveGoogleClientBtn">Save</button>
+                </div>
+              </div>
+              <details class="google-help">
+                <summary>How do I get a Client ID?</summary>
+                <ol>
+                  <li>Open Google Cloud Console and create a project.</li>
+                  <li>Enable the <strong>Google Drive API</strong> for that project.</li>
+                  <li>Create an OAuth client of type <strong>Web application</strong>.</li>
+                  <li>Add this site address as an <strong>Authorized JavaScript origin</strong>: <code id="googleOriginText">https://…</code></li>
+                  <li>If the app is in Testing, add your Google account as a test user.</li>
+                  <li>Copy the Client ID, paste it above, and press Save.</li>
+                </ol>
+                <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Open Google Cloud Console</a>
+              </details>
+            </div>
+          </details>
+          <button class="btn btn-google google-btn" type="button" id="googleSignInBtn" disabled>
+            <svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.48-4.91 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign in with Google
+          </button>
+          <p class="google-note">After you connect, every change uploads your latest backup to <strong>Ritual Backups</strong> in your Google Drive instead of downloading it. The file has your habits, check-ins, and settings, but not your password.</p>
+        </div>
+
+        <div id="googleConnected" class="google-connected" hidden>
+          <p class="google-account" id="googleAccountText">Connected as your Google account</p>
+          <p class="backup-last" id="googleLastBackup">No Drive backup yet.</p>
+          <div class="data-actions">
+            <button class="btn btn-soft btn-small" type="button" id="googleBackupNowBtn"><svg class="icon"><use href="#i-cloud"></use></svg>Back up now</button>
+            <button class="btn btn-google btn-small" type="button" id="googleReconnectBtn" hidden>Sign in again</button>
+            <a class="btn btn-ghost btn-small" id="googleOpenFolder" target="_blank" rel="noopener" href="https://drive.google.com/" hidden>Open folder</a>
+            <button class="btn btn-danger-ghost btn-small" type="button" id="googleDisconnectBtn">Disconnect</button>
+          </div>
+        </div>
+
+        <p class="form-error" id="googleError" role="alert" hidden></p>
+      </div>
+
+      <div class="google-backup cloud-card" id="cloudCard">
+        <div class="google-head">
+          <div class="google-brand">
+            <span class="google-mark cloud-mark"><svg class="icon"><use href="#i-cloud"></use></svg></span>
+            <div><strong>Database</strong><span>Your data is stored in the app's own SQLite database automatically.</span></div>
+          </div>
+          <span class="google-status" id="cloudStatus">Offline copy</span>
+        </div>
+
+        <details class="google-setup" id="cloudSetup">
+          <summary id="cloudSetupSummary">How the database works</summary>
+          <div class="google-setup-body">
+            <p class="backup-last">The database runs with the app server. Start it from the project folder with <code>bun server.js</code> (or <code>bun start</code>), then open <code>http://127.0.0.1:5173</code>.</p>
+            <p class="backup-last">Data file: <code>ritual-app/data/ritual.sqlite</code>. Tables: <code>ritual-app/db/schema.sql</code> (accounts, sessions, profiles, habits, check-ins).</p>
+            <p class="backup-last">Each account can only read and change its own rows. Passwords are never stored; the database keeps only a one-way hash.</p>
+          </div>
+        </details>
+
+        <div class="data-actions">
+          <button class="btn btn-soft btn-small" type="button" id="cloudSyncNowBtn"><svg class="icon"><use href="#i-refresh"></use></svg>Sync now</button>
+        </div>
+        <p class="backup-last" id="cloudStatusText">Your data saves in the database automatically. This browser keeps a copy for offline use.</p>
+        <p class="form-error" id="cloudError" role="alert" hidden></p>
+      </div>
+
+      <p class="backup-last" id="lastBackupLabel">No backup downloaded in this session yet.</p>
+      <div class="data-actions">
+        <button class="btn btn-soft" type="button" data-action="download-data"><svg class="icon"><use href="#i-download"></use></svg>Download my data</button>
+        <button class="btn btn-ghost" type="button" data-action="import-backup"><svg class="icon"><use href="#i-upload"></use></svg>Import backup</button>
+      </div>
+    </section>
+
+    <section class="setting-group" id="set-security">
+      <h3>Security on opening</h3>
+      <p class="backup-hint"><svg class="icon"><use href="#i-shield"></use></svg><span id="securityStatusText">Low: every opening goes straight to your main page.</span></p>
+      <div class="chip-row" id="securityChips" role="group" aria-label="Security level">
+        <button type="button" class="chip-btn" data-security-level="low">Low</button>
+        <button type="button" class="chip-btn" data-security-level="medium">Medium</button>
+        <button type="button" class="chip-btn" data-security-level="high">High</button>
+      </div>
+      <p class="setting-help">Low opens your main page at once. Medium asks for your PIN at every opening. High asks for your password and PIN at every opening.</p>
+      <div class="data-actions">
+        <button class="btn btn-soft btn-small" type="button" id="securitySetupBtn"><svg class="icon"><use href="#i-lock"></use></svg>Set up a PIN</button>
+      </div>
+      <p class="backup-hint"><svg class="icon"><use href="#i-lock"></use></svg><span>Your PIN is saved only as a salted hash. It is never stored as plain digits.</span></p>
+    </section>
+
+    <section class="setting-group" id="set-account">
+      <h3>Account</h3>
+      <div class="account-box">
+        <div class="account-box-head">
+          <span class="avatar" id="settingsAvatar">M</span>
+          <div><strong id="accountName">Maya</strong><span id="accountHandle">@maya</span></div>
+        </div>
+        <p id="accountJoined">Member since December 2026</p>
+      </div>
+      <div class="data-actions">
+        <button class="btn btn-ghost" type="button" data-action="sign-out"><svg class="icon"><use href="#i-logout"></use></svg>Sign out</button>
+        <button class="btn btn-danger-ghost" type="button" data-action="delete-account"><svg class="icon"><use href="#i-trash"></use></svg>Delete account</button>
+        <a class="btn btn-ghost" id="adminSettingsLink" href="admin.html" hidden><svg class="icon"><use href="#i-lock"></use></svg>Admin panel</a>
+      </div>
+    </section>
+  </div>
+</aside>
+
+<!-- ============ HABIT MODAL ============ -->
+<div class="modal-layer" id="habitModal" hidden>
+  <div class="modal-backdrop" data-action="close-habit-modal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+    <button class="icon-btn modal-close" type="button" data-action="close-habit-modal" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button>
+    <p class="eyebrow" id="habitModalEyebrow">NEW HABIT</p>
+    <h2 id="habitModalTitle">What do you want to build?</h2>
+
+    <form id="habitForm" novalidate>
+      <label class="field">
+        <span>Habit name</span>
+        <input class="text-input" id="habitName" type="text" maxlength="40" placeholder="e.g. Read 20 minutes" autocomplete="off" required>
+      </label>
+
+      <div class="field">
+        <span>Pick an icon</span>
+        <div class="emoji-grid" id="emojiGrid" role="group" aria-label="Habit icon"></div>
+        <input class="text-input emoji-custom" id="habitEmojiCustom" type="text" maxlength="6" placeholder="Or type your own emoji" autocomplete="off" aria-label="Custom emoji">
+      </div>
+
+      <div class="field">
+        <span>Color</span>
+        <div class="swatch-row" id="colorGrid" role="group" aria-label="Habit color"></div>
+      </div>
+
+      <div class="habit-tier-fields">
+        <label class="field">
+          <span>Low-energy minimum <small>optional</small></span>
+          <input class="text-input" id="habitLowTier" type="text" maxlength="60" placeholder="e.g. Just 1 glass of water" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>High-energy bonus <small>optional</small></span>
+          <input class="text-input" id="habitHighTier" type="text" maxlength="60" placeholder="e.g. 2 litres and a walk" autocomplete="off">
+        </label>
+      </div>
+      <p class="habit-tier-hint">These show in your checklist when you pick Low energy or High energy in the mood adaptor.</p>
+
+      <label class="field">
+        <span>How often?</span>
+        <select class="text-input select-input" id="habitTarget">
+          <option value="7">Every day</option>
+          <option value="6">6 days a week</option>
+          <option value="5">5 days a week</option>
+          <option value="4">4 days a week</option>
+          <option value="3">3 days a week</option>
+          <option value="2">2 days a week</option>
+          <option value="1">Once a week</option>
+        </select>
+      </label>
+
+      <div class="habit-preview" id="habitPreview" aria-live="polite"></div>
+      <p class="form-error" id="habitError" role="alert" hidden></p>
+
+      <div class="modal-actions">
+        <button class="btn btn-danger-ghost" type="button" id="habitDeleteBtn" hidden><svg class="icon"><use href="#i-trash"></use></svg>Delete</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" type="button" data-action="close-habit-modal">Cancel</button>
+        <button class="btn btn-primary" type="submit" id="habitSubmitBtn">Add habit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ SECURITY ONBOARDING / SETTINGS MODAL ============ -->
+<div class="modal-layer" id="securityOnboard" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal-card security-card" role="dialog" aria-modal="true" aria-labelledby="secOnboardTitle">
+    <button class="icon-btn modal-close" type="button" id="secCloseBtn" data-action="close-security-onboard" aria-label="Close" hidden><svg class="icon"><use href="#i-x"></use></svg></button>
+    <p class="eyebrow">SECURITY ON OPENING</p>
+    <h2 id="secOnboardTitle">Set how Ritual opens</h2>
+    <p class="panel-sub" id="secOnboardLead"></p>
+    <form id="securityOnboardForm" novalidate>
+      <div class="sec-levels" id="secLevelChoices" role="group" aria-label="Security level">
+        <button class="sec-level-btn" type="button" data-sec-level="low" aria-pressed="false">
+          <span class="sec-level-icon" aria-hidden="true">🔓</span>
+          <span class="sec-level-text"><strong>Low</strong><small>Every opening goes straight to your main page. No sign-in or PIN.</small></span>
+        </button>
+        <button class="sec-level-btn" type="button" data-sec-level="medium" aria-pressed="false">
+          <span class="sec-level-icon" aria-hidden="true">🔒</span>
+          <span class="sec-level-text"><strong>Medium</strong><small>No sign-in details needed. Your PIN is needed at every opening.</small></span>
+        </button>
+        <button class="sec-level-btn" type="button" data-sec-level="high" aria-pressed="false">
+          <span class="sec-level-icon" aria-hidden="true">🛡️</span>
+          <span class="sec-level-text"><strong>High</strong><small>Your sign-in details and your PIN are needed at every opening.</small></span>
+        </button>
+      </div>
+      <div class="sec-pin-row" id="secPinRow" hidden>
+        <label class="field"><span id="secPinLabel">Create a 4–6 digit PIN</span><input class="text-input" id="secPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="4–6 digits"></label>
+        <label class="field"><span id="secPinConfirmLabel">Repeat your PIN</span><input class="text-input" id="secPinConfirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="Repeat PIN"></label>
+      </div>
+      <p class="form-error" id="secOnboardError" role="alert" hidden></p>
+      <p class="sec-footnote"><svg class="icon"><use href="#i-lock"></use></svg><span>You can change this later in Customize → Security. Only a salted hash of your PIN is saved.</span></p>
+      <div class="modal-actions"><span class="spacer"></span><button class="btn btn-primary" type="submit" id="secOnboardSave">Save security</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ SECURITY GATE (PIN OR PASSWORD + PIN) ============ -->
+<div class="modal-layer" id="securityGate" hidden>
+  <div class="modal-backdrop" data-action="close-security-gate"></div>
+  <div class="modal-card security-card security-gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <button class="icon-btn modal-close" type="button" data-action="close-security-gate" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button>
+    <p class="eyebrow">LOCKED</p>
+    <h2 id="gateTitle">Enter your PIN</h2>
+    <p class="panel-sub" id="gateSub"></p>
+    <form id="securityGateForm" novalidate>
+      <div class="gate-account" id="gateAccountRow">
+        <span class="avatar" id="gateAvatar">A</span>
+        <strong id="gateAccountName"></strong>
+      </div>
+      <label class="field" id="gatePasswordField" hidden>
+        <span>Password</span>
+        <input class="text-input" id="gatePassword" type="password" maxlength="72" autocomplete="current-password" placeholder="Your password">
+      </label>
+      <label class="field">
+        <span>PIN</span>
+        <input class="text-input gate-pin-input" id="gatePin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="4–6 digits">
+      </label>
+      <p class="form-error" id="gateError" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-action="close-security-gate">Not now</button>
+        <span class="spacer"></span>
+        <button class="btn btn-primary" type="submit" id="gateSubmitBtn">Unlock</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div class="wx-fx" id="wxFx" aria-hidden="true"></div>
+<button class="cloud-pill" id="cloudPill" type="button" aria-live="polite" title="Cloud database status" hidden><span class="cloud-dot"></span><span id="cloudPillText">Saving…</span></button>
+<div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+<script src="js/core.js?v=27"></script>
+<script src="js/cloud.js?v=5"></script>
+<script src="js/sfx.js?v=3"></script>
+<script src="js/charts.js?v=6"></script>
+<script src="js/google.js?v=5"></script>
+<script src="js/games.js?v=5"></script>
+<script src="js/smart.js?v=2"></script>
+<script src="js/auto.js?v=3"></script>
+<script src="js/weather.js?v=5"></script>
+<script src="js/coach.js?v=7"></script>
+<script src="js/minigames.js?v=1"></script>
+<script src="js/home.js?v=6"></script>
+<script src="js/adaptive.js?v=3"></script>
+<script src="js/ui.js?v=20"></script>
+<script src="js/physics.js?v=1"></script>
+<script src="js/main.js?v=34"></script>
+</body>
+</html>

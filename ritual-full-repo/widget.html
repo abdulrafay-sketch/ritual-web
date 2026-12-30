@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="Ritual Today widget: check off today's habits from a small card on your phone.">
+  <title>Ritual Today · Widget</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23164af2'/%3E%3Cpath d='M32 52V30M32 34c0-10 7-17 18-18 0 11-6 18-18 18ZM32 41c0-7-5-12-13-13 0 8 4 13 13 13Z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="widget.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ritual Today">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #eef2f8; --card: #ffffff; --ink: #101828; --ink-2: #344056; --muted: #667085;
+      --line: #e1e6ef; --soft: #f4f6fb; --accent: #164af2; --accent-soft: rgba(22, 74, 242, .1);
+      --accent-line: rgba(22, 74, 242, .3); --ok: #12a594;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1220; --card: #141d2e; --ink: #eef3ff; --ink-2: #c3cee2; --muted: #93a1b8;
+      --line: #243149; --soft: #1a2538; --ok: #3bc9b9;
+    }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, "Trebuchet MS", sans-serif;
+      background: radial-gradient(circle at 20% 0%, var(--accent-soft), transparent 55%), var(--bg);
+      color: var(--ink); padding: 14px; display: flex; justify-content: center;
+    }
+    .wg-shell { width: 100%; max-width: 420px; }
+    .wg-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px;
+      box-shadow: 0 14px 34px rgba(16, 24, 40, .1); display: flex; flex-direction: column; gap: 12px;
+    }
+    .wg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .wg-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .wg-mark {
+      width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0;
+      background: var(--accent-soft); border: 1px solid var(--accent-line); font-size: 17px;
+    }
+    .wg-brand div { display: flex; flex-direction: column; min-width: 0; }
+    .wg-brand strong { font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
+    .wg-brand span { font-size: 11px; color: var(--muted); }
+    .wg-brand > strong { font-size: 16px; }
+    .wg-chip {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700; background: var(--soft); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap;
+    }
+    .wg-chip.is-low { background: #e2f6f2; color: #075e56; border-color: #9eddd4; }
+    .wg-chip.is-high { background: #fff2dc; color: #7c3f00; border-color: #f1c27d; }
+    html[data-theme="dark"] .wg-chip.is-low { background: #10322e; color: #a6f2e7; border-color: #1b5851; }
+    html[data-theme="dark"] .wg-chip.is-high { background: #3a2a12; color: #ffd899; border-color: #6a4a1d; }
+    .wg-progress { display: flex; flex-direction: column; gap: 6px; }
+    .wg-progress-text { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .wg-progress-text strong { font-size: 13px; font-weight: 700; }
+    .wg-progress-text span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .wg-bar { height: 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
+    .wg-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width .25s ease; }
+    .wg-rows { display: flex; flex-direction: column; gap: 7px; }
+    .wg-row {
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--soft); color: var(--ink); text-align: left; cursor: pointer;
+      font: inherit; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+    }
+    .wg-row:active { transform: scale(.985); }
+    .wg-row.is-done { background: var(--accent-soft); border-color: var(--accent-line); }
+    .wg-emoji { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; font-size: 18px; background: var(--card); border: 1px solid var(--line); }
+    .wg-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .wg-text strong { font-size: 13px; font-weight: 650; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wg-text small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wg-row.is-done .wg-text strong { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+    .wg-check { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--accent-line); display: grid; place-items: center; flex-shrink: 0; background: var(--card); }
+    .wg-check svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    .wg-row.is-done .wg-check { background: var(--accent); border-color: var(--accent); }
+    .wg-row.is-done .wg-check svg { opacity: 1; }
+    .wg-empty { margin: 0; padding: 16px 12px; border-radius: 14px; background: var(--soft); font-size: 12.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+    .wg-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--muted); }
+    .wg-open { display: inline-flex; align-items: center; justify-content: center; padding: 8px 13px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; }
+    .wg-msg { margin: 0; min-height: 16px; font-size: 11.5px; font-weight: 600; color: var(--accent); text-align: center; }
+    .wg-locked { text-align: center; align-items: center; padding: 24px 18px; }
+    .wg-locked h1 { margin: 4px 0 0; font-size: 19px; letter-spacing: -.02em; }
+    .wg-locked p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) {
+      .wg-row, .wg-bar i { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<main class="wg-shell" id="widgetRoot"></main>
+<script src="js/core.js?v=27"></script>
+<script src="js/cloud.js?v=5"></script>
+<script>
+/* Ritual Today widget: a small offline page with today's habits.
+   Add it to the phone home screen from the browser menu. */
+let widgetMessage = '';
+let widgetMessageTimer = 0;
+
+function widgetSetMessage(text) {
+  widgetMessage = text || '';
+  const el = $('widgetMsg');
+  if (el) el.textContent = widgetMessage;
+  clearTimeout(widgetMessageTimer);
+  if (widgetMessage) {
+    widgetMessageTimer = setTimeout(() => {
+      widgetMessage = '';
+      const node = $('widgetMsg');
+      if (node) node.textContent = '';
+    }, 2400);
+  }
+}
+
+function readWidgetAccount() {
+  accounts = loadAccounts();
+  let uname = '';
+  try { uname = localStorage.getItem(SESSION_KEY) || ''; } catch (err) { uname = ''; }
+  const rec = uname && accounts[uname] ? accounts[uname] : null;
+  if (!rec) return null;
+  const sec = sanitizeSecurity(rec.security);
+  if (sec.level !== 'low') return { locked: true };
+  rec.username = rec.username || uname;
+  rec.name = String(rec.name || uname).trim().slice(0, 30) || uname;
+  rec.habits = sanitizeHabits(rec.habits);
+  rec.checkins = sanitizeCheckins(rec.checkins, rec.habits);
+  rec.game = sanitizeGame(rec.game);
+  rec.settings = normalizeSettings(rec.settings, rec.name);
+  applyAccountExtra(rec, accountExtraPayload(rec));
+  account = rec;
+  return rec;
+}
+
+function applyWidgetLook(rec) {
+  const s = rec.settings;
+  const theme = resolveTheme(s.theme);
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.setProperty('--accent', s.accent);
+  const c = hexToRgb(s.accent);
+  document.documentElement.style.setProperty('--accent-soft', `rgba(${c.r}, ${c.g}, ${c.b}, .12)`);
+  document.documentElement.style.setProperty('--accent-line', `rgba(${c.r}, ${c.g}, ${c.b}, .32)`);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1220' : '#f5f6f8');
+}
+
+function renderWidget() {
+  const root = $('widgetRoot');
+  if (!root) return;
+  const rec = readWidgetAccount();
+  if (!rec || rec.locked) {
+    account = null;
+    const locked = Boolean(rec && rec.locked);
+    root.innerHTML = `<section class="wg-card wg-locked">
+      <div class="wg-brand"><span class="wg-mark" aria-hidden="true">🌿</span><strong>Ritual</strong></div>
+      <h1>${locked ? 'This account is locked.' : 'Open Ritual first.'}</h1>
+      <p>${locked
+        ? 'Your security level needs a sign-in or PIN at opening. Open the full app, unlock it, and use it there.'
+        : 'Sign in to Ritual once on this browser. Then this widget shows your habits for today.'}</p>
+      <a class="wg-open" href="./index.html">Open Ritual</a>
+    </section>`;
+    return;
+  }
+  applyWidgetLook(rec);
+  const todayK = todayKey();
+  const today = todayDate();
+  const mood = moodForDay(todayK);
+  const info = MOOD_INFO[mood];
+  const active = rec.habits.filter((h) => h.createdAt <= todayK);
+  const st = dayStats(todayK);
+  const ps = perfectStreak();
+  const rows = active.map((h) => {
+    const done = isDone(h.id, todayK);
+    const label = tierLabelFor(h, mood);
+    const sub = label !== h.name ? `<small>${esc(h.name)}</small>` : '';
+    return `<button class="wg-row${done ? ' is-done' : ''}" type="button" data-widget-toggle="${esc(h.id)}" aria-pressed="${done ? 'true' : 'false'}">
+      <span class="wg-emoji" aria-hidden="true">${esc(h.emoji)}</span>
+      <span class="wg-text"><strong>${esc(label)}</strong>${sub}</span>
+      <span class="wg-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+    </button>`;
+  }).join('');
+  root.innerHTML = `<section class="wg-card">
+    <div class="wg-top">
+      <div class="wg-brand"><span class="wg-mark" aria-hidden="true">🌿</span><div><strong>Ritual · Today</strong><span>${esc(shortDate(today))}</span></div></div>
+      <span class="wg-chip is-${mood}">${info.emoji} ${esc(info.short)}</span>
+    </div>
+    <div class="wg-progress">
+      <div class="wg-progress-text"><strong>${st.total ? `${st.done} of ${st.total} done` : 'No habits yet'}</strong><span>${st.total ? `${st.pct}%` : ''}</span></div>
+      <div class="wg-bar"><i style="width:${st.total ? st.pct : 0}%"></i></div>
+    </div>
+    <div class="wg-rows">${rows || '<p class="wg-empty">No habits for today yet. Open Ritual to add one.</p>'}</div>
+    <div class="wg-foot">
+      <span>🔥 ${esc(plural(ps.current, 'perfect day'))} streak</span>
+      <a class="wg-open" href="./index.html">Open app</a>
+    </div>
+    <p class="wg-msg" id="widgetMsg" role="status" aria-live="polite"></p>
+  </section>`;
+  widgetSetMessage(widgetMessage);
+}
+
+function toggleFromWidget(id) {
+  if (!account) return;
+  const h = account.habits.find((x) => x.id === id);
+  if (!h) return;
+  const todayK = todayKey();
+  if (h.createdAt > todayK) { widgetSetMessage(`"${h.name}" starts on ${h.createdAt}.`); return; }
+  const map = account.checkins[id] || (account.checkins[id] = {});
+  const next = !map[todayK];
+  if (!account.game) account.game = sanitizeGame(null);
+  const game = account.game;
+  let pts = 0;
+  let perfect = false;
+  if (next) {
+    map[todayK] = true;
+    const streak = habitStreak(id);
+    pts = taskPointsForStreak(streak);
+    (game.awards[id] || (game.awards[id] = {}))[todayK] = pts;
+    addGamePoints(pts);
+    const st = dayStats(todayK);
+    if (st.total > 0 && st.done === st.total && !game.bonus[todayK]) {
+      game.bonus[todayK] = PERFECT_DAY_BONUS;
+      addGamePoints(PERFECT_DAY_BONUS);
+      perfect = true;
+    }
+  } else {
+    delete map[todayK];
+    let lost = 0;
+    const entry = game.awards[id] && game.awards[id][todayK];
+    if (entry) {
+      lost += entry;
+      delete game.awards[id][todayK];
+      if (!Object.keys(game.awards[id]).length) delete game.awards[id];
+    }
+    if (game.bonus[todayK]) {
+      lost += game.bonus[todayK];
+      delete game.bonus[todayK];
+    }
+    if (lost) game.points = Math.max(0, game.points - lost);
+  }
+  if (account.username) accounts[account.username] = account;
+  let saved = false;
+  try {
+    localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+    saved = true;
+  } catch (err) { saved = false; }
+  if (!saved) {
+    widgetSetMessage('This browser could not save the change.');
+    return;
+  }
+  if (typeof cloudOnLocalSave === 'function') {
+    try { cloudOnLocalSave(); } catch (err) { /* the app syncs later */ }
+  }
+  renderWidget();
+  widgetSetMessage(next
+    ? (perfect ? 'Perfect day! +25 bonus points.' : `Checked. +${pts} points.`)
+    : 'Unchecked.');
+}
+
+document.addEventListener('click', (event) => {
+  const btn = event.target.closest('[data-widget-toggle]');
+  if (!btn) return;
+  toggleFromWidget(btn.dataset.widgetToggle);
+});
+
+window.addEventListener('storage', (event) => {
+  if (!event.key || event.key === ACCOUNTS_KEY || event.key === SESSION_KEY) renderWidget();
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) renderWidget(); });
+window.addEventListener('focus', renderWidget);
+setInterval(() => { if (!document.hidden) renderWidget(); }, 60000);
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => { /* offline setup is optional here */ });
+}
+
+renderWidget();
+</script>
+</body>
+</html>
