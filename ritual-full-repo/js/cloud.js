@@ -1,4 +1,4 @@
-/* Ritual — own database sync (SQLite database served by server.js).
+/* Ritual — own database sync (Supabase).
    Local data stays the instant copy. Every saved change uploads to the
    database in the background, and the latest copy loads silently on enter. */
 
@@ -41,49 +41,51 @@ function dbError(status, code) {
   return err;
 }
 
-/* ---------- API calls to the app server ---------- */
-async function dbRequest(method, path, body, token) {
+/* ---------- Supabase database ---------- */
+/* The publishable key is meant to be public. Never put a secret key here. */
+const SUPABASE_URL = 'https://hvuveqsqaymqaklmfpdk.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_tK678cnXjsRbexOP7oMRQg_NX5LwUD1';
+
+async function supabaseRpc(name, args, timeout) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), DB_TIMEOUT);
+  const timer = setTimeout(() => ctrl.abort(), timeout || DB_TIMEOUT);
   try {
-    const headers = {};
-    if (body !== undefined && body !== null) headers['content-type'] = 'application/json';
-    if (token) headers.authorization = `Bearer ${token}`;
     let res;
     try {
-      res = await fetch(path, {
-        method,
-        headers,
-        body: body !== undefined && body !== null ? JSON.stringify(body) : undefined,
+      res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify(args || {}),
         cache: 'no-store',
         signal: ctrl.signal
       });
     } catch (err) {
       throw dbError(0, 'network');
     }
-    let data = null;
-    try { data = await res.json(); } catch (err) { data = null; }
-    if (!res.ok) throw dbError(res.status, (data && data.error) || 'server_error');
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw dbError(res.status, 'server_error');
+    if (data && data.error) throw dbError(data.status || 400, data.error);
     return data;
   } finally {
     clearTimeout(timer);
   }
 }
+async function dbRequest(method, path, body, token) {
+  const b = body || {};
+  if (path === '/api/auth/challenge') return supabaseRpc('ritual_challenge', { p_username: b.username });
+  if (path === '/api/auth') return supabaseRpc('ritual_auth', { p_username: b.username, p_salt: b.salt, p_proof: b.proof });
+  if (method === 'GET') return supabaseRpc('ritual_get', { p_token: token });
+  if (method === 'PUT') return supabaseRpc('ritual_put', { p_token: token, p_record: b.record });
+  return supabaseRpc('ritual_delete', { p_token: token });
+}
 async function dbCheckServer() {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 5000);
   try {
-    const res = await fetch('/api/health', { cache: 'no-store', signal: ctrl.signal });
-    if (!res.ok) { dbServerUp = false; return false; }
-    const data = await res.json().catch(() => null);
-    dbServerUp = Boolean(data && data.ok && data.engine === 'SQLite');
-    return dbServerUp;
+    const data = await supabaseRpc('ritual_health', {}, 5000);
+    dbServerUp = Boolean(data && data.ok);
   } catch (err) {
     dbServerUp = false;
-    return false;
-  } finally {
-    clearTimeout(timer);
   }
+  return dbServerUp;
 }
 
 /* ---------- Sessions (one token per local account) ---------- */
@@ -193,7 +195,7 @@ function cloudErrorText(err) {
   const status = Number((err && err.status) || 0);
   const code = String((err && err.code) || '');
   if (code === 'network' || status === 0) {
-    return 'The database server is not reachable. Start it with "bun server.js". Changes stay on this device and upload by themselves when the server is ready.';
+    return 'The database is not reachable. Changes stay on this device and upload by themselves when it is ready.';
   }
   if (status === 401 && code === 'bad_credentials') {
     return 'This username is already in the database with a different password.';
@@ -459,7 +461,7 @@ async function cloudOnEnter(username) {
   cloudTimer = 0;
   dbActiveUser = '';
   cloudAgain = false;
-  cloudEntering = '';
+  dbEntering = '';
   clearCloudError();
   if (!my || my === DEMO_USERNAME) {
     setDbOwner(false);
@@ -473,7 +475,7 @@ async function cloudOnEnter(username) {
     renderCloudCard();
     return;
   }
-  cloudEntering = my;
+  dbEntering = my;
   const seqAtStart = cloudQueueSeq;
   let pushAgain = false;
   setCloudState('saving');
@@ -509,7 +511,7 @@ async function cloudOnEnter(username) {
     if (account && account.username === my) setCloudState('error', cloudErrorText(err));
     cloudRetryOnReconnect = true;
   } finally {
-    if (cloudEntering === my) cloudEntering = '';
+    if (dbEntering === my) dbEntering = '';
     renderCloudCard();
     if (pushAgain && account && account.username === my) cloudQueueSave(my);
   }
@@ -520,7 +522,7 @@ function cloudLeave() {
     cloudTimer = 0;
     cloudRunSave();
   }
-  cloudEntering = '';
+  dbEntering = '';
   cloudAgain = false;
   dbActiveUser = '';
   setDbOwner(false);
@@ -574,7 +576,7 @@ function renderCloudCard() {
   const setup = $('cloudSetup');
   const demo = Boolean(account && account.username === DEMO_USERNAME);
   const active = Boolean(account && !demo);
-  if (summary) summary.textContent = dbServerUp === false ? 'Database server is not running (click for help)' : 'How the database works';
+  if (summary) summary.textContent = dbServerUp === false ? 'Database is not reachable (click for help)' : 'How the database works';
   if (syncBtn) syncBtn.disabled = !active || cloudBusy;
   if (setup) setup.open = dbServerUp === false && active;
   if (status) {
@@ -584,7 +586,7 @@ function renderCloudCard() {
       if (cloudState === 'saving') { label = 'Saving…'; cls += ' is-warn'; }
       else if (cloudState === 'error') { label = 'Sync issue'; cls += ' is-warn'; }
       else if (dbActiveUser === account.username) { label = 'Auto-save on'; cls += ' is-on'; }
-      else if (dbServerUp === false) { label = 'Server off'; }
+      else if (dbServerUp === false) { label = 'Offline copy'; }
     }
     status.textContent = label;
     status.className = cls;
@@ -593,13 +595,13 @@ function renderCloudCard() {
     if (!account || demo) {
       text.textContent = 'This space stays on this device. Create your own account to save it in the database automatically.';
     } else if (dbServerUp === false) {
-      text.textContent = 'The app server is not running. Your data saves in this browser and uploads to the database by itself when the server starts. Start it with "bun server.js".';
+      text.textContent = 'The database is not reachable. Your data saves in this browser and uploads by itself later.';
     } else if (cloudState === 'error') {
       text.textContent = cloudMessage || 'Database sync needs attention.';
     } else if (cloudState === 'saving') {
       text.textContent = 'Saving your latest changes to the database…';
     } else if (dbActiveUser === account.username) {
-      text.textContent = 'Saved in the SQLite database automatically. This browser keeps a copy for offline use.';
+      text.textContent = 'Saved in the database automatically. This browser keeps a copy for offline use.';
     } else {
       text.textContent = 'Your data saves in the database automatically. This browser keeps a copy for offline use.';
     }
@@ -609,7 +611,7 @@ function renderCloudCard() {
 /* ---------- Automatic retry: saves upload by themselves when the server is ready ---------- */
 function cloudAutoRetry() {
   if (!account || account.username === DEMO_USERNAME) return;
-  if (cloudBusy || cloudEntering || cloudTimer || cloudApplying) return;
+  if (cloudBusy || dbEntering || cloudTimer || cloudApplying) return;
   if (navigator.onLine === false) return;
   const name = account.username;
   const meta = dbMeta(name);

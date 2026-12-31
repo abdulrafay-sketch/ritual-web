@@ -175,7 +175,7 @@
       <p class="eyebrow">DETAILS</p>
       <h2>Common questions</h2>
       <div class="faq-list">
-        <details class="faq-item"><summary>Where is my data saved?</summary><p>In the app's own SQLite database, automatically. This browser also keeps a copy so the app works offline.</p></details>
+        <details class="faq-item"><summary>Where is my data saved?</summary><p>In the app's online database, automatically. This browser also keeps a copy so the app works offline.</p></details>
         <details class="faq-item"><summary>Does Ritual work offline?</summary><p>Yes. After the first visit, the app opens without internet. Your data and settings stay on this device.</p></details>
         <details class="faq-item"><summary>Is the coach a real AI service?</summary><p>No. The coach uses rules on your device. It reads the numbers you enter and gives simple estimates, not medical advice.</p></details>
         <details class="faq-item"><summary>How do I change the look?</summary><p>Sign in, open Customize, and pick a theme, accent color, font, text alignment, animations, and sound.</p></details>
@@ -1134,7 +1134,7 @@
         <div class="google-head">
           <div class="google-brand">
             <span class="google-mark cloud-mark"><svg class="icon"><use href="#i-cloud"></use></svg></span>
-            <div><strong>Database</strong><span>Your data is stored in the app's own SQLite database automatically.</span></div>
+            <div><strong>Database</strong><span>Your data is stored in the app's online database automatically.</span></div>
           </div>
           <span class="google-status" id="cloudStatus">Offline copy</span>
         </div>
@@ -1142,8 +1142,7 @@
         <details class="google-setup" id="cloudSetup">
           <summary id="cloudSetupSummary">How the database works</summary>
           <div class="google-setup-body">
-            <p class="backup-last">The database runs with the app server. Start it from the project folder with <code>bun server.js</code> (or <code>bun start</code>), then open <code>http://127.0.0.1:5173</code>.</p>
-            <p class="backup-last">Data file: <code>ritual-app/data/ritual.sqlite</code>. Tables: <code>ritual-app/db/schema.sql</code> (accounts, sessions, profiles, habits, check-ins).</p>
+            <p class="backup-last">The database is hosted by Supabase. Your changes upload by themselves when you are online.</p>
             <p class="backup-last">Each account can only read and change its own rows. Passwords are never stored; the database keeps only a one-way hash.</p>
           </div>
         </details>
@@ -1329,7 +1328,7 @@
 <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
 
 <script src="js/core.js?v=27"></script>
-<script src="js/cloud.js?v=5"></script>
+<script src="js/cloud.js?v=6"></script>
 <script src="js/sfx.js?v=3"></script>
 <script src="js/charts.js?v=6"></script>
 <script src="js/google.js?v=5"></script>

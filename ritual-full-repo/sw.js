@@ -1,12 +1,12 @@
 /* Ritual — offline cache. Change CACHE and the ?v= values in index.html for new releases. */
-const CACHE = 'ritual-shell-v54';
+const CACHE = 'ritual-shell-v55';
 const APP_SHELL = [
   './index.html',
   './widget.html',
   './admin.html',
   './styles.css?v=39',
   './js/core.js?v=27',
-  './js/cloud.js?v=5',
+  './js/cloud.js?v=6',
   './js/sfx.js?v=3',
   './js/charts.js?v=6',
   './js/google.js?v=5',
